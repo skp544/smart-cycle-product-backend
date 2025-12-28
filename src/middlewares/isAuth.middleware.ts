@@ -35,8 +35,6 @@ export const isAuth: RequestHandler = async (req, res, next) => {
 
     const token = authToken.split("Bearer ")[1];
 
-    console.log("token", token);
-
     const payload = jwt.verify(token, JWT_SECRET) as {
       id: string;
     };
@@ -61,7 +59,6 @@ export const isAuth: RequestHandler = async (req, res, next) => {
 
     next();
   } catch (error) {
-    console.log("error", error);
     if (error instanceof jwt.TokenExpiredError) {
       return sendErrorResponse({
         res,

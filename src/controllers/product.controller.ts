@@ -90,8 +90,6 @@ export const listNewProduct: RequestHandler = async (req, res) => {
 
   await newProduct.save();
 
-  console.log("newProduct", newProduct);
-
   res.status(201).json({ success: true, message: "Added new product" });
 };
 

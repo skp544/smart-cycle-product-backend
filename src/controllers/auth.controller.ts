@@ -49,7 +49,6 @@ export const createNewUser: RequestHandler = async (req, res) => {
 export const verifyEmail: RequestHandler = async (req, res) => {
   const { id, token } = req.body;
 
-  console.log("id", id);
   const authToken = await AuthVerificationTokenModel.findOne({ owner: id });
 
   if (!authToken) {
@@ -132,7 +131,6 @@ export const signIn: RequestHandler = async (req, res) => {
 };
 
 export const sendProfile: RequestHandler = async (req, res) => {
-  console.log("req.user", req.user);
   res.status(200).json({ success: true, profile: req.user });
 };
 
@@ -202,8 +200,6 @@ export const grantAccessToken: RequestHandler = async (req, res) => {
 
   await user.save();
 
-  console.log("newRefreshToken", newRefreshToken);
-  console.log("newAccessToken", newAccessToken);
   res.status(200).json({
     success: true,
     tokens: {
